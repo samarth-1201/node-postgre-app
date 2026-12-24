@@ -4,13 +4,21 @@ const { Pool } = require("pg");
 const app = express();
 app.use(express.json());
 
-const pool = new Pool({
-  host: process.env.DB_HOST,
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME,
-  port: 5432
-});
+// Use Render's DATABASE_URL when deployed.
+// Continue using individual DB variables for local Docker.
+const pool = new Pool(
+  process.env.DATABASE_URL
+    ? {
+        connectionString: process.env.DATABASE_URL
+      }
+    : {
+        host: process.env.DB_HOST,
+        user: process.env.DB_USER,
+        password: process.env.DB_PASSWORD,
+        database: process.env.DB_NAME,
+        port: 5432
+      }
+);
 
 app.get("/", (req, res) => {
   res.json({ message: "Node API is working!" });
