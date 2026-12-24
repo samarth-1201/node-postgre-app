@@ -19,10 +19,14 @@ const pool = new Pool(
         port: 5432
       }
 );
-
+// Version 1.1: Harmless change to verify automatic deployment.
 app.get("/", (req, res) => {
-  res.json({ message: "Node API is working!" });
+  res.json({
+    message: "Node API is working!",
+    version: "1.1"
+  });
 });
+
 // HEALTH CHECK ENDPOINT
 // Used by deployment platforms to verify that the
 // API and PostgreSQL database are working correctly.
