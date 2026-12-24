@@ -1,20 +1,15 @@
-# Installed Node.js packages
+# Ignore Node.js dependencies
 node_modules/
 
-# Local environment variables and credentials
+# Ignore environment variables
 .env
 .env.*
 
-# Allow a safe example configuration
+# Ignore accidentally created environment file
+-files .env
+
+# Allow example environment file
 !.env.example
 
-# Debug logs
-npm-debug.log*
+# Ignore logs
 *.log
-
-# Test coverage reports
-coverage/
-
-# Editor and operating system files
-.vscode/
-.DS_Store
